@@ -128,3 +128,84 @@
     @apply font-sans;
   }
 }
+
+/* ===== 58mm Thermal Receipt Printer Styles ===== */
+@media print {
+  @page {
+    size: 58mm auto;
+    margin: 0;
+  }
+
+  html, body {
+    width: 58mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .ticket-printable,
+  .ticket-printable * {
+    visibility: visible;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .ticket-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 48mm !important;
+    max-width: 48mm !important;
+    padding: 2mm 2mm !important;
+    margin: 0 auto !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    font-size: 9px !important;
+    line-height: 1.3 !important;
+    font-family: monospace !important;
+  }
+
+  /* Force all text to be black, no color backgrounds */
+  .ticket-printable * {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-color: #000 !important;
+    text-shadow: none !important;
+  }
+
+  .ticket-printable .receipt-header {
+    text-align: center !important;
+    border-bottom: 1px dashed #000 !important;
+    padding-bottom: 2mm !important;
+    margin-bottom: 2mm !important;
+  }
+
+  .ticket-printable .receipt-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    padding: 0.5mm 0 !important;
+  }
+
+  .ticket-printable .receipt-divider {
+    border-top: 1px dashed #000 !important;
+    margin: 2mm 0 !important;
+  }
+
+  .ticket-printable .receipt-route {
+    text-align: center !important;
+    padding: 2mm 0 !important;
+    font-weight: bold !important;
+  }
+
+  /* Hide SVG icons in print */
+  .ticket-printable svg {
+    display: none !important;
+  }
+}
