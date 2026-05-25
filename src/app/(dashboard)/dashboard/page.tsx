@@ -3,7 +3,9 @@ import { Users, Bus, IndianRupee, TrendingUp, Ticket } from "lucide-react"
 import { getDashboardData } from "@/app/actions/dashboard"
 import { RecentBookingsClient } from "./recent-bookings-client"
 
+export const dynamic = "force-dynamic"
 export const revalidate = 0; // Disable caching for realtime dashboard
+
 
 export default async function DashboardPage() {
   const data = await getDashboardData()
